@@ -1,7 +1,5 @@
 package com.hybrid.persistence.entity;
 
-import java.util.UUID;
-
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,9 +18,9 @@ import jakarta.validation.constraints.Size;
 public class Sport extends PanacheEntityBase {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false, updatable = false)
-    public UUID id;
+    public Long id;
 
     @NotBlank
     @Size(max = 30)

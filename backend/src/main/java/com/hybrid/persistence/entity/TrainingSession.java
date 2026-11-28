@@ -1,7 +1,6 @@
 package com.hybrid.persistence.entity;
 
 import java.time.LocalDate;
-import java.util.UUID;
 
 import com.hybrid.domain.enums.SessionSource;
 import com.hybrid.domain.enums.SessionStatus;
@@ -31,9 +30,9 @@ import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 public class TrainingSession extends PanacheEntityBase {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false, updatable = false)
-    public UUID id;
+    public Long id;
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

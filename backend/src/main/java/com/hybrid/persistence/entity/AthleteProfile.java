@@ -1,7 +1,5 @@
 package com.hybrid.persistence.entity;
 
-import java.util.UUID;
-
 import com.hybrid.domain.enums.ExperienceLevel;
 
 import jakarta.persistence.Column;
@@ -28,7 +26,7 @@ public class AthleteProfile extends PanacheEntityBase {
 
     @Id
     @Column(name = "user_id", nullable = false)
-    public UUID id;
+    public Long id;
 
     @NotNull
     @MapsId

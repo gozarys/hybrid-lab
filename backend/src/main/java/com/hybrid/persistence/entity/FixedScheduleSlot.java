@@ -1,7 +1,5 @@
 package com.hybrid.persistence.entity;
 
-import java.util.UUID;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -24,9 +22,9 @@ import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 public class FixedScheduleSlot extends PanacheEntityBase {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false, updatable = false)
-    public UUID id;
+    public Long id;
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
