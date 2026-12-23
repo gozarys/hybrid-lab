@@ -62,4 +62,17 @@ public class WeeklyPlan extends PanacheEntityBase {
     protected WeeklyPlan() {
     }
 
+    public WeeklyPlan(
+            AppUser user,
+            LocalDate weekStartDate,
+            WeeklyPlanStatus status,
+            Short fatigueLevel,
+            String adaptationNote) {
+        this.user = user;
+        this.weekStartDate = weekStartDate;
+        this.status = status;
+        this.fatigueLevel = fatigueLevel;
+        this.adaptationNote = adaptationNote;
+    }
+
 }

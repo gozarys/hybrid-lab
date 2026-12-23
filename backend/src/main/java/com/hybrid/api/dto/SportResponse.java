@@ -1,0 +1,10 @@
+package com.hybrid.api.dto;
+
+import com.hybrid.persistence.entity.Sport;
+
+public record SportResponse(Long id, String code, String name) {
+
+    public static SportResponse from(Sport sport) {
+        return new SportResponse(sport.id, sport.code, sport.name);
+    }
+}

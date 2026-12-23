@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.hybrid.api.dto.AppUserRequest;
 import com.hybrid.api.dto.AppUserResponse;
+import com.hybrid.application.AppUserService;
 import com.hybrid.persistence.entity.AppUser;
 import com.hybrid.persistence.repository.AppUserRepository;
 
@@ -29,10 +30,12 @@ import jakarta.ws.rs.core.UriInfo;
 public class AppUserResource {
 
     private final AppUserRepository appUserRepository;
+    private final AppUserService appUserService;
 
     @Inject
-    public AppUserResource(AppUserRepository appUserRepository) {
+    public AppUserResource(AppUserRepository appUserRepository, AppUserService appUserService) {
         this.appUserRepository = appUserRepository;
+        this.appUserService = appUserService;
     }
 
     @GET
@@ -51,10 +54,8 @@ public class AppUserResource {
     }
 
     @POST
-    @Transactional
     public Response create(@Valid AppUserRequest request, @Context UriInfo uriInfo) {
-        AppUser user = new AppUser(request.email(), request.displayName());
-        appUserRepository.persist(user);
+        AppUser user = appUserService.create(request.email(), request.displayName());
 
         return Response.created(uriInfo.getAbsolutePathBuilder().path(user.id.toString()).build())
                 .entity(AppUserResponse.from(user))
@@ -63,12 +64,9 @@ public class AppUserResource {
 
     @PUT
     @Path("/{id}")
-    @Transactional
     public Response update(@PathParam("id") Long id, @Valid AppUserRequest request) {
-        return appUserRepository.findByIdOptional(id)
+        return appUserService.update(id, request.email(), request.displayName())
                 .map(user -> {
-                    user.email = request.email();
-                    user.displayName = request.displayName();
                     return Response.ok(AppUserResponse.from(user)).build();
                 })
                 .orElseGet(() -> Response.status(Response.Status.NOT_FOUND).build());

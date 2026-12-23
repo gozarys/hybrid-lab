@@ -1,5 +1,6 @@
 package com.hybrid.persistence.entity;
 
+
 import com.hybrid.domain.enums.ExperienceLevel;
 
 import jakarta.persistence.Column;
@@ -50,6 +51,17 @@ public class AthleteProfile extends PanacheEntityBase {
     public Short availableDaysMask;
 
     protected AthleteProfile() {
+    }
+
+    public AthleteProfile(
+            AppUser user,
+            ExperienceLevel experienceLevel,
+            String primaryGoal,
+            Short availableDaysMask) {
+        this.user = user;
+        this.experienceLevel = experienceLevel;
+        this.primaryGoal = primaryGoal;
+        this.availableDaysMask = availableDaysMask;
     }
 
 }

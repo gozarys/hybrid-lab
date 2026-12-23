@@ -85,4 +85,27 @@ public class TrainingSession extends PanacheEntityBase {
     protected TrainingSession() {
     }
 
+    public TrainingSession(
+            WeeklyPlan weeklyPlan,
+            Sport sport,
+            LocalDate scheduledDate,
+            String sessionType,
+            SessionSource source,
+            SessionStatus status,
+            Short plannedDurationMin,
+            Short plannedRpe,
+            Short actualDurationMin,
+            Short actualRpe) {
+        this.weeklyPlan = weeklyPlan;
+        this.sport = sport;
+        this.scheduledDate = scheduledDate;
+        this.sessionType = sessionType;
+        this.source = source;
+        this.status = status;
+        this.plannedDurationMin = plannedDurationMin;
+        this.plannedRpe = plannedRpe;
+        this.actualDurationMin = actualDurationMin;
+        this.actualRpe = actualRpe;
+    }
+
 }

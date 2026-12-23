@@ -35,4 +35,9 @@ public class Sport extends PanacheEntityBase {
     protected Sport() {
     }
 
+    public Sport(String code, String name) {
+        this.code = code;
+        this.name = name;
+    }
+
 }

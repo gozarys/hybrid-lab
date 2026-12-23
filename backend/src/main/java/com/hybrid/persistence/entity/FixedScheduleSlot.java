@@ -60,4 +60,19 @@ public class FixedScheduleSlot extends PanacheEntityBase {
     protected FixedScheduleSlot() {
     }
 
+    public FixedScheduleSlot(
+            AppUser user,
+            Sport sport,
+            Short dayOfWeek,
+            Short defaultDurationMin,
+            Short defaultRpe,
+            Boolean isActive) {
+        this.user = user;
+        this.sport = sport;
+        this.dayOfWeek = dayOfWeek;
+        this.defaultDurationMin = defaultDurationMin;
+        this.defaultRpe = defaultRpe;
+        this.isActive = isActive;
+    }
+
 }
