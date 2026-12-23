@@ -1,5 +1,6 @@
 package com.hybrid.persistence.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -17,5 +18,9 @@ public class WeeklyPlanRepository implements PanacheRepository<WeeklyPlan> {
 
     public Optional<WeeklyPlan> findByIdAndUserId(Long planId, Long userId) {
         return find("id = ?1 and user.id = ?2", planId, userId).firstResultOptional();
+    }
+
+    public Optional<WeeklyPlan> findByUserIdAndWeekStartDate(Long userId, LocalDate weekStartDate) {
+        return find("user.id = ?1 and weekStartDate = ?2", userId, weekStartDate).firstResultOptional();
     }
 }

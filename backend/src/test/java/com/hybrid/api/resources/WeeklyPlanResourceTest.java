@@ -5,7 +5,10 @@ import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.is;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.reset;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.time.LocalDate;
@@ -126,6 +129,48 @@ class WeeklyPlanResourceTest {
                 .when().get("/api/users/8/weekly-plans/12")
                 .then()
                 .statusCode(Response.Status.NOT_FOUND.getStatusCode());
+    }
+
+    @Test
+    void getsOrCreatesPlanByWeek() {
+        LocalDate weekStartDate = LocalDate.parse("2026-12-21");
+        AppUser user = user(7L);
+        WeeklyPlan plan = plan(12L, 7L, weekStartDate);
+        when(appUserRepository.findByIdOptional(7L)).thenReturn(Optional.of(user));
+        when(weeklyPlanService.ensure(any(AppUser.class), eq(weekStartDate)))
+                .thenReturn(new WeeklyPlanService.EnsureResult(plan, false));
+
+        given()
+                .when().put(collectionPath() + "/by-week/2026-12-21")
+                .then()
+                .statusCode(Response.Status.OK.getStatusCode())
+                .body("id", is(12))
+                .body("weekStartDate", is("2026-12-21"));
+
+        when(weeklyPlanService.ensure(any(AppUser.class), eq(weekStartDate)))
+                .thenReturn(new WeeklyPlanService.EnsureResult(plan, true));
+        given()
+                .when().put(collectionPath() + "/by-week/2026-12-21")
+                .then()
+                .statusCode(Response.Status.CREATED.getStatusCode())
+                .header("Location", endsWith("/by-week/2026-12-21"))
+                .body("id", is(12));
+
+        verify(weeklyPlanService, times(2))
+                .ensure(any(AppUser.class), eq(weekStartDate));
+    }
+
+    @Test
+    void returnsNotFoundWhenEnsuringPlanForMissingUser() {
+        when(appUserRepository.findByIdOptional(404L)).thenReturn(Optional.empty());
+
+        given()
+                .when().put("/api/users/404/weekly-plans/by-week/2026-12-21")
+                .then()
+                .statusCode(Response.Status.NOT_FOUND.getStatusCode());
+
+        verify(weeklyPlanService, never())
+                .ensure(any(AppUser.class), any(LocalDate.class));
     }
 
     @Test

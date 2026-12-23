@@ -15,6 +15,13 @@ public class FixedScheduleSlotRepository implements PanacheRepository<FixedSched
         return list("user.id = ?1 order by dayOfWeek, id", userId);
     }
 
+    public List<FixedScheduleSlot> listActiveByUserId(Long userId) {
+        return find(
+                "select slot from FixedScheduleSlot slot join fetch slot.sport "
+                        + "where slot.user.id = ?1 and slot.isActive = true order by slot.dayOfWeek, slot.id",
+                userId).list();
+    }
+
     public Optional<FixedScheduleSlot> findByIdAndUserId(Long slotId, Long userId) {
         return find("id = ?1 and user.id = ?2", slotId, userId).firstResultOptional();
     }

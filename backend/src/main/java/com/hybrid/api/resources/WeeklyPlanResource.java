@@ -1,5 +1,6 @@
 package com.hybrid.api.resources;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import com.hybrid.api.dto.WeeklyPlanCreateRequest;
@@ -66,6 +67,25 @@ public class WeeklyPlanResource {
                     WeeklyPlan plan = weeklyPlanService.create(user, request.weekStartDate());
                     return Response.created(uriInfo.getAbsolutePathBuilder().path(plan.id.toString()).build())
                             .entity(WeeklyPlanResponse.from(plan))
+                            .build();
+                })
+                .orElseGet(() -> Response.status(Response.Status.NOT_FOUND).build());
+    }
+
+    @PUT
+    @Path("/by-week/{weekStartDate}")
+    public Response getOrCreateByWeek(
+            @PathParam("userId") Long userId,
+            @PathParam("weekStartDate") LocalDate weekStartDate,
+            @Context UriInfo uriInfo) {
+        return appUserRepository.findByIdOptional(userId)
+                .map(user -> {
+                    WeeklyPlanService.EnsureResult result = weeklyPlanService.ensure(user, weekStartDate);
+                    if (!result.created()) {
+                        return Response.ok(WeeklyPlanResponse.from(result.plan())).build();
+                    }
+                    return Response.created(uriInfo.getAbsolutePath())
+                            .entity(WeeklyPlanResponse.from(result.plan()))
                             .build();
                 })
                 .orElseGet(() -> Response.status(Response.Status.NOT_FOUND).build());

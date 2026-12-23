@@ -26,8 +26,24 @@ Respecte impérativement l'isolation du moteur métier :
 - **`com.hybrid.application`** : cas d'usage orchestrant lecture DB, appel à `com.hybrid.engine` et persistance transactionnelle (`@Transactional`).
 
 ### Frontend — SPA React + TypeScript mobile-first
-- Séparer `src/api/` (clients HTTP typés), `src/types/` (contrats alignés sur les DTOs backend), `src/components/` et `src/features/` (onboarding, vue semaine, saisie rapide post-séance, bilan S+1, chronomètre/exercices).
-- Privilégier des composants légers, tactiles (zones de clic adaptées au mobile) et des états de chargement/erreur explicites.
+- Organiser le code par responsabilité et par fonctionnalité, sans créer de couche vide ou de dossier sans besoin concret :
+  - `src/api/` : clients HTTP, sérialisation et erreurs réseau;
+  - `src/types/` : contrats TypeScript échangés avec le backend;
+  - `src/components/` : composants UI réellement partagés;
+  - `src/features/` : fonctionnalités métier (onboarding, semaine, saisie post-séance, bilan, exercices);
+  - `src/app/` : shell, composition et configuration globale si le besoin apparaît.
+- Garder l’interface, les appels réseau et les règles métier indépendants. Les calculs métier purs ne doivent dépendre ni de React, ni du DOM, ni d’une API native.
+- Privilégier des composants petits, accessibles et tactiles; réserver l’état global aux données réellement partagées. Ne pas ajouter de store, routeur ou bibliothèque UI avant qu’un besoin concret le justifie.
+- Gérer explicitement les états `loading`, `error`, `empty` et `success`, y compris pendant les opérations de sauvegarde.
+
+### Portabilité future vers iOS / Android
+- Concevoir en **mobile-first** et responsive dès le départ; vérifier les petits écrans, l’orientation, le clavier virtuel, les zones sûres (`safe-area`) et le défilement.
+- Utiliser HTML sémantique et contrôles natifs accessibles. Les commandes tactiles importantes doivent avoir une zone cible d’environ 44 × 44 px CSS, sans dépendre uniquement du survol ou d’un geste.
+- Traiter React/Vite comme une interface web pouvant être embarquée (par exemple avec Capacitor), pas comme du code déjà natif. Ne pas annoncer ou supposer des capacités natives sans implémentation.
+- Ne pas confondre Capacitor et React Native : une interface React DOM/CSS peut être embarquée dans une WebView, mais elle n’est pas directement réutilisable comme interface React Native. Garder les règles métier, types et contrats API indépendants pour faciliter une éventuelle réécriture de la couche UI.
+- Ne pas appeler directement `localStorage`, `window`, `document`, des API Node ou des plugins natifs depuis les fonctionnalités métier. Isoler les capacités plateforme derrière de petites interfaces/adaptateurs quand elles sont réellement nécessaires, avec une implémentation web et un comportement de repli explicite.
+- Ne pas stocker de secrets ou de données sensibles dans le bundle, une variable `VITE_*` ou un stockage web non sécurisé. Les variables `VITE_*` sont publiques et incorporées au build.
+- Prévoir les interruptions réseau et les retours d’erreur visibles. Ne pas supposer que l’application est toujours en ligne; ne pas ajouter de cache offline ni de synchronisation différée sans règle métier définie.
 
 ---
 
@@ -77,8 +93,23 @@ Respecte impérativement l'isolation du moteur métier :
 - Code clair, méthodes courtes, noms explicites du domaine métier, exceptions métier typées, aucun `System.out.println` (utiliser un logger SLF4J / JBoss Logging).
 
 ### React + TypeScript
-- Activer `strict: true` dans `tsconfig.json`. Éviter `any` (utiliser des types explicites ou `unknown` avec garde de type).
-- Garder les composants lisibles, découper la logique complexe dans des hooks dédiés, gérer proprement les états `loading`, `error` et `empty`.
+- Activer et préserver `strict: true` dans la configuration TypeScript applicable à `src/`; conserver également les vérifications `noUnusedLocals` et `noUnusedParameters`.
+- Éviter `any`, les assertions de type non vérifiées et les non-null assertions. Préférer des types explicites, `unknown` avec garde de type et des unions discriminées. Ne pas contourner le compilateur pour faire passer un build.
+- Définir les contrats HTTP côté frontend en cohérence avec les DTOs REST backend. Les dates JSON restent des chaînes ISO (`YYYY-MM-DD` ou ISO date-time selon le DTO), pas des objets `Date` implicites. Gérer explicitement les enums et champs nullables.
+- Considérer les réponses HTTP comme des données externes : contrôler le statut, parser le JSON de manière sûre et remonter des erreurs typées/actionnables. Ne pas convertir une erreur en succès vide ni masquer les erreurs avec un `catch` générique.
+- Centraliser base URL, headers, sérialisation et traitement d’erreur dans `src/api/`; ne pas disperser des `fetch` directs dans les composants. La base URL doit venir de la configuration d’environnement publique et avoir un défaut de développement explicite.
+- Préserver les contrats de propriété : transmettre l’identifiant utilisateur attendu par les routes existantes et ne jamais déduire une autorisation du seul fait qu’un identifiant est présent côté client.
+- Garder les composants de présentation simples. Extraire la logique réutilisable dans des hooks ou fonctions dédiées lorsqu’elle devient complexe; ne pas créer de hooks ou d’abstractions qui ne font que relayer une ligne.
+- Utiliser les effets React uniquement pour synchroniser avec un système externe. Ne pas les utiliser pour recalculer un état dérivable; nettoyer abonnements, timers et requêtes à leur fin ou lors d’un changement de contexte.
+- Éviter les optimisations prématurées (`memo`, `useMemo`, `useCallback`) sans problème mesuré. Garder les listes longues performantes et les états locaux minimaux.
+- Respecter l’accessibilité : labels associés aux champs, navigation clavier, focus visible, erreurs reliées aux champs et annonces appropriées pour les changements d’état.
+- Préférer les styles responsive simples avec une convention cohérente. Éviter les dimensions fixes qui cassent sur mobile et ne coupler pas la logique métier aux classes CSS.
+
+### Tests et validation frontend
+- Tester en priorité les règles métier pures, les états utilisateur importants et les comportements visibles; éviter les tests qui ne font que vérifier l’implémentation ou des détails internes.
+- Pour les composants, couvrir les parcours accessibles (chargement, résultat, erreur, formulaire invalide, interaction) et simuler les réponses API au niveau réseau/client.
+- Ne pas ajouter de framework de test, de routeur, de store ou de dépendance de validation simplement par habitude : vérifier le manifest et les conventions existantes, puis ajouter l’outil minimal nécessaire au besoin.
+- Avant de conclure une modification frontend, exécuter au minimum `npm run build` et `npm run lint` depuis `frontend/hybrid-lab-react/`. Exécuter aussi les tests si un runner est configuré ou si le changement en ajoute.
 
 ---
 
@@ -88,5 +119,5 @@ Respecte impérativement l'isolation du moteur métier :
    - Commencer par `com.hybrid.engine` + tests unitaires JUnit 5 sur les règles sRPE, ACWR, profils et placement.
    - Enchaîner sur migrations Flyway, entités Panache, endpoints REST et interface React.
 3. **Vérifier systématiquement** :
-   - Lancer les commandes de build/tests (`./mvnw test` ou `./gradlew test`, et `npm run build` / `npm test` côté front) et corriger toute erreur avant de conclure.
+   - Lancer les commandes de build/tests backend pertinentes (`./mvnw test` ou `./gradlew test`) et côté frontend (`npm run build`, `npm run lint`, puis les tests si un runner est configuré); corriger toute erreur causée par les changements avant de conclure.
 4. **Rendre compte clairement** : lister les fichiers créés/modifiés, expliquer les décisions clés et indiquer comment tester la fonctionnalité.
