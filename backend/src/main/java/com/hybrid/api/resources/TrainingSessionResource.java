@@ -13,6 +13,14 @@ import com.hybrid.persistence.repository.SportRepository;
 import com.hybrid.persistence.repository.TrainingSessionRepository;
 import com.hybrid.persistence.repository.WeeklyPlanRepository;
 
+import org.eclipse.microprofile.openapi.annotations.Operation;
+import org.eclipse.microprofile.openapi.annotations.media.Content;
+import org.eclipse.microprofile.openapi.annotations.media.Schema;
+import org.eclipse.microprofile.openapi.annotations.parameters.Parameter;
+import org.eclipse.microprofile.openapi.annotations.parameters.RequestBody;
+import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
+import org.eclipse.microprofile.openapi.annotations.tags.Tag;
+
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
@@ -32,6 +40,7 @@ import jakarta.ws.rs.core.UriInfo;
 @Path("/api/training-sessions")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
+@Tag(name = "Séances", description = "Création et gestion des séances d'entraînement planifiées et réalisées.")
 public class TrainingSessionResource {
 
     private final TrainingSessionRepository trainingSessionRepository;
@@ -50,6 +59,14 @@ public class TrainingSessionResource {
 
     @POST
     @Transactional
+    @Operation(summary = "Créer une séance", description = "Ajoute une séance manuelle à un plan hebdomadaire.")
+    @RequestBody(required = true, content = @Content(schema = @Schema(implementation = TrainingSessionRequest.class)))
+    @APIResponse(
+            responseCode = "201",
+            description = "Séance créée.",
+            content = @Content(schema = @Schema(implementation = TrainingSessionResponse.class)))
+    @APIResponse(responseCode = "400", description = "Données invalides ou date hors de la semaine du plan.")
+    @APIResponse(responseCode = "404", description = "Plan hebdomadaire ou sport introuvable.")
     public Response create(
             @Valid TrainingSessionRequest request,
             @Context UriInfo uriInfo) {
@@ -83,8 +100,16 @@ public class TrainingSessionResource {
     @PUT
     @Path("/{id}")
     @Transactional
+    @Operation(summary = "Modifier une séance", description = "Met à jour les informations planifiées ou réalisées d'une séance.")
+    @RequestBody(required = true, content = @Content(schema = @Schema(implementation = TrainingSessionRequest.class)))
+    @APIResponse(
+            responseCode = "200",
+            description = "Séance mise à jour.",
+            content = @Content(schema = @Schema(implementation = TrainingSessionResponse.class)))
+    @APIResponse(responseCode = "400", description = "Données invalides ou date hors de la semaine du plan.")
+    @APIResponse(responseCode = "404", description = "Séance, plan hebdomadaire ou sport introuvable.")
     public Response update(
-            @PathParam("id") Long id,
+            @Parameter(description = "Identifiant de la séance.", example = "1") @PathParam("id") Long id,
             @Valid TrainingSessionRequest request) {
         return trainingSessionRepository.findByIdOptional(id)
                 .map(session -> updateSession(session, request))
@@ -94,7 +119,11 @@ public class TrainingSessionResource {
     @DELETE
     @Path("/{id}")
     @Transactional
-    public Response delete(@PathParam("id") Long id) {
+    @Operation(summary = "Supprimer une séance", description = "Supprime une séance par son identifiant.")
+    @APIResponse(responseCode = "204", description = "Séance supprimée.")
+    @APIResponse(responseCode = "404", description = "Séance introuvable.")
+    public Response delete(
+            @Parameter(description = "Identifiant de la séance.", example = "1") @PathParam("id") Long id) {
         return trainingSessionRepository.findByIdOptional(id)
                 .map(session -> {
                     trainingSessionRepository.delete(session);
@@ -105,7 +134,14 @@ public class TrainingSessionResource {
 
     @GET
     @Path("/{id}/status")
-    public Response getStatus(@PathParam("id") Long id) {
+    @Operation(summary = "Consulter le statut d'une séance", description = "Retourne l'état actuel d'une séance.")
+    @APIResponse(
+            responseCode = "200",
+            description = "Statut de la séance.",
+            content = @Content(schema = @Schema(implementation = SessionStatusResponse.class)))
+    @APIResponse(responseCode = "404", description = "Séance introuvable.")
+    public Response getStatus(
+            @Parameter(description = "Identifiant de la séance.", example = "1") @PathParam("id") Long id) {
         return trainingSessionRepository.findByIdOptional(id)
                 .map(session -> Response.ok(new SessionStatusResponse(session.status)).build())
                 .orElseGet(() -> Response.status(Response.Status.NOT_FOUND).build());
@@ -114,8 +150,16 @@ public class TrainingSessionResource {
     @PUT
     @Path("/{id}/status")
     @Transactional
+    @Operation(summary = "Modifier le statut d'une séance", description = "Enregistre le statut fourni pour la séance.")
+    @RequestBody(required = true, content = @Content(schema = @Schema(implementation = SessionStatusRequest.class)))
+    @APIResponse(
+            responseCode = "200",
+            description = "Statut mis à jour.",
+            content = @Content(schema = @Schema(implementation = SessionStatusResponse.class)))
+    @APIResponse(responseCode = "400", description = "Le statut fourni est invalide.")
+    @APIResponse(responseCode = "404", description = "Séance introuvable.")
     public Response updateStatus(
-            @PathParam("id") Long id,
+            @Parameter(description = "Identifiant de la séance.", example = "1") @PathParam("id") Long id,
             @Valid SessionStatusRequest request) {
         return trainingSessionRepository.findByIdOptional(id)
                 .map(session -> {

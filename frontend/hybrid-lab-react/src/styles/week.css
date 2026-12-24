@@ -1,0 +1,152 @@
+.week-view .mobile-header {
+  margin-bottom: 12px;
+}
+
+.week-matrix {
+  width: 100%;
+  margin-bottom: 13px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #fff;
+  padding: 10px 9px 9px;
+}
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: 67px repeat(7, minmax(0, 1fr));
+  grid-template-rows: 34px repeat(4, 58px);
+  align-items: stretch;
+}
+
+.matrix-day-heading {
+  z-index: 1;
+  align-self: center;
+  justify-self: center;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #17181a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.matrix-day-heading.current {
+  background: #17181a;
+  color: #fff;
+}
+
+.matrix-zone-label {
+  z-index: 1;
+  align-self: center;
+  color: #242528;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.matrix-day-track {
+  z-index: 0;
+  margin: 3px 2px;
+  border-radius: 13px;
+  background: #f5f5f2;
+}
+
+.matrix-day-track.current {
+  background: #edede9;
+}
+
+.matrix-session {
+  z-index: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  margin: 3px 2px;
+  border: 0;
+  border-radius: 13px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.matrix-session.rpe-easy,
+.matrix-legend .rpe-easy {
+  background: #e3ecf9;
+  color: #17181a;
+}
+
+.matrix-session.rpe-moderate,
+.matrix-legend .rpe-moderate {
+  background: #a9c4ec;
+  color: #17181a;
+}
+
+.matrix-session.rpe-hard,
+.matrix-legend .rpe-hard {
+  background: #1d3f72;
+  color: #fff;
+}
+
+.matrix-multi-zone {
+  grid-template-rows: 1fr auto 1fr;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.matrix-multi-zone strong {
+  font-size: 15px;
+}
+
+.matrix-multi-zone strong.rpe-hard {
+  color: #fff;
+}
+
+.matrix-multi-zone span {
+  color: #17181a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.matrix-legend {
+  min-height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 5px;
+  padding-top: 6px;
+  color: var(--secondary);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.matrix-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.matrix-legend i {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+}
+
+.matrix-legend .rpe-easy {
+  border: 1px solid #9dbbe7;
+}
+
+.matrix-legend .rpe-moderate,
+.matrix-legend .rpe-hard {
+  border: 0;
+}
+
+@media (max-width: 360px) {
+  .matrix-grid {
+    grid-template-columns: 58px repeat(7, minmax(0, 1fr));
+    grid-template-rows: 32px repeat(4, 54px);
+  }
+
+  .matrix-legend {
+    font-size: 8px;
+  }
+}

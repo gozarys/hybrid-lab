@@ -1,0 +1,113 @@
+.adaptation-notice {
+  min-height: 68px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 11px 12px 11px 14px;
+  border: 1px solid #efc3b8;
+  border-radius: 18px;
+  background: #fdeeea;
+  color: #8c2a14;
+}
+
+.adaptation-notice p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.adaptation-notice strong {
+  font-weight: 700;
+}
+
+.adaptation-notice button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 14px;
+  padding: 0 14px;
+  background: #8c2a14;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.proposal-panel {
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid #efc3b8;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.proposal-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8c2a14;
+}
+
+.proposal-heading h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.proposal-panel p {
+  margin: 10px 0;
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.proposal-before-after {
+  display: grid;
+  grid-template-columns: 1fr 18px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #f6f6f3;
+}
+
+.proposal-before-after div {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.proposal-before-after span {
+  color: var(--secondary);
+  font-size: 11px;
+}
+
+.proposal-before-after strong {
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.proposal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.proposal-actions button {
+  min-height: 44px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.button-secondary {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #17181a;
+}
+
+.button-primary {
+  border: 1px solid #17181a;
+  background: #17181a;
+  color: #fff;
+}

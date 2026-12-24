@@ -40,7 +40,9 @@ class SportResourceTest {
                 .body("size()", is(1))
                 .body("[0].id", is(5))
                 .body("[0].code", is("RUNNING"))
-                .body("[0].name", is("Running"));
+                .body("[0].name", is("Running"))
+                .body("[0].typicalRpe", is(5))
+                .body("[0].cardioLoad", is(0));
     }
 
     @Test

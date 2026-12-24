@@ -1,6 +1,6 @@
-# Hybrid Lab — frontend
+# hybrid-lab — frontend
 
-Interface web du planificateur d'entraînement, construite avec React, TypeScript et Vite. Elle est conçue mobile-first et pourra être embarquée dans une application mobile avec une solution comme Capacitor.
+Interface web de hybrid-lab, construite avec React, TypeScript et Vite. Elle est conçue mobile-first et pourra être embarquée dans une application mobile avec une solution comme Capacitor.
 
 ## Développement
 

@@ -1,0 +1,152 @@
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.day-session-heading {
+  margin: 0 0 0;
+  color: var(--secondary);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.session-card {
+  width: 100%;
+  min-height: 116px;
+  display: block;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  background: #fff;
+  text-align: left;
+  color: #17181a;
+}
+
+.session-card.selected {
+  border-color: #17181a;
+  box-shadow: 0 0 0 1px #17181a;
+}
+
+.session-card-main {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.session-rpe {
+  width: 48px;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  border-radius: 15px;
+  font-size: 11px;
+  line-height: 1.05;
+}
+
+.session-rpe strong {
+  font-size: 18px;
+}
+
+.session-card h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.session-card p {
+  margin: 6px 0 0;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.session-card .session-card-note {
+  color: #45484d;
+}
+
+.session-card .session-card-zones {
+  color: #2b5790;
+  font-weight: 600;
+}
+
+.rpe-badge {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.rpe-low {
+  background: #e3ecf9;
+  color: #14305a;
+}
+
+.rpe-mid {
+  background: #a9c4ec;
+  color: #14305a;
+}
+
+.rpe-high {
+  background: #1d3f72;
+  color: #fff;
+}
+
+.empty-day {
+  height: 86px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  background: #fafaf8;
+}
+
+.empty-day-mark {
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: #e7e7e2;
+}
+
+.recovering-section {
+  margin-top: 12px;
+  min-height: 78px;
+  border: 1px dashed #c9cac4;
+  border-radius: 19px;
+  padding: 14px 15px;
+}
+
+.recovering-section h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.zone-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.zone-pills span {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: #e6f0ea;
+  padding: 0 11px;
+  color: #285d43;
+  font-size: 12px;
+  font-weight: 600;
+}
